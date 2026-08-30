@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariyam Mahboob — Social Media Coordinator</title>
+<meta name="description" content="Mariyam Mahboob — Social Media Coordinator & Digital Marketing Specialist. Portfolio of campaigns, community management, and content strategy work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#07060f;
+    --panel:#100d1e;
+    --panel-2:#181428;
+    --line:#26213c;
+    --text:#f4f1ff;
+    --muted:#9a92bd;
+    --muted-2:#6e6790;
+    --violet:#7c3fff;
+    --violet-2:#a374ff;
+    --mint:#00f5c4;
+    --pink:#ff3ea5;
+    --grad: linear-gradient(120deg, var(--violet), var(--mint));
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  ::selection{ background:var(--violet); color:#fff; }
+
+  body{
+    background:var(--void);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(124,63,255,0.20), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 15%, rgba(0,245,196,0.12), transparent 60%),
+      radial-gradient(ellipse 600px 600px at 50% 100%, rgba(255,62,165,0.08), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .noise{
+    position:fixed; inset:0; z-index:1; opacity:.035; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  section, header, footer { position:relative; z-index:2; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--mint);
+    display:inline-flex;
+    align-items:center;
+    gap:.5em;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px; height:6px; border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 10px 2px var(--mint);
+  }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; letter-spacing:-.01em; }
+
+  .container{ max-width:1140px; margin:0 auto; padding:0 6vw; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.4rem 6vw;
+    backdrop-filter:blur(14px);
+    background:rgba(7,6,15,0.55);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, background .4s ease;
+  }
+  nav.scrolled{ border-bottom-color:var(--line); background:rgba(7,6,15,0.85); }
+  .logo{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.05rem;
+    letter-spacing:.02em;
+  }
+  .logo span{ color:var(--mint); }
+  .navlinks{ display:flex; gap:2.2rem; font-size:.85rem; color:var(--muted); }
+  .navlinks a{ position:relative; transition:color .25s ease; padding:.2rem 0; }
+  .navlinks a:hover{ color:var(--text); }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:-3px; width:0; height:1px;
+    background:var(--grad); transition:width .3s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace; font-size:.72rem; letter-spacing:.08em;
+    padding:.55rem 1.1rem; border:1px solid var(--violet); border-radius:100px;
+    color:var(--text); transition:all .3s ease;
+  }
+  .nav-cta:hover{ background:var(--violet); box-shadow:0 0 24px rgba(124,63,255,.55); }
+  .navlinks{ display:none; }
+  @media(min-width:860px){ .navlinks{ display:flex; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:6rem;
+    position:relative;
+  }
+  #network{
+    position:absolute; inset:0; z-index:0; opacity:.75;
+  }
+  .hero-inner{ position:relative; z-index:2; }
+  .hero .eyebrow{ margin-bottom:1.6rem; }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 5rem);
+    line-height:1.08;
+    font-weight:700;
+    max-width:19ch;
+  }
+  .hero h1 .grad{
+    background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lede{
+    margin-top:1.8rem;
+    font-size:clamp(1rem,1.6vw,1.2rem);
+    color:var(--muted);
+    max-width:46ch;
+    line-height:1.65;
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2.6rem; }
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:.78rem; letter-spacing:.06em;
+    padding:.95rem 1.7rem; border-radius:100px; display:inline-flex; align-items:center; gap:.6rem;
+    transition:all .3s ease; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--grad); color:#050409; font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(124,63,255,.4); }
+  .btn-ghost{ border-color:var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--mint); color:var(--mint); }
+
+  .scroll-cue{
+    position:absolute; bottom:2.4rem; left:6vw; z-index:2;
+    display:flex; align-items:center; gap:.7rem;
+    font-family:'JetBrains Mono', monospace; font-size:.68rem; color:var(--muted-2);
+    letter-spacing:.15em; text-transform:uppercase;
+  }
+  .scroll-cue .line{ width:34px; height:1px; background:var(--muted-2); position:relative; overflow:hidden; }
+  .scroll-cue .line::after{
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:var(--mint); animation:slide 1.8s ease-in-out infinite;
+  }
+  @keyframes slide{ 50%{ left:100%; } 100%{ left:100%; } }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:8rem 0; }
+  .section-head{ margin-bottom:3.4rem; max-width:60ch; }
+  .section-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); margin-top:.9rem; font-weight:600; }
+  .section-head p{ color:var(--muted); margin-top:1rem; line-height:1.7; }
+
+  /* ---------- about / stats ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:4rem; align-items:start;
+  }
+  @media(max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ color:var(--muted); line-height:1.85; font-size:1.02rem; }
+  .about-text p + p{ margin-top:1.2rem; }
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .stat{ background:var(--panel); padding:1.7rem 1.5rem; }
+  .stat .num{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:2.2rem;
+    background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .stat .label{ margin-top:.4rem; font-size:.78rem; color:var(--muted-2); letter-spacing:.03em; }
+
+  /* ---------- marquee ---------- */
+  .marquee-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:1.6rem 0; overflow:hidden; background:var(--panel);
+  }
+  .marquee{ display:flex; width:max-content; gap:3rem; animation:scroll-left 26s linear infinite; }
+  .marquee span{
+    font-family:'JetBrains Mono', monospace; font-size:.85rem; color:var(--muted);
+    display:flex; align-items:center; gap:.9rem; white-space:nowrap;
+  }
+  .marquee span::before{ content:'◆'; color:var(--mint); font-size:.6rem; }
+  @keyframes scroll-left{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- offer cards ---------- */
+  .offer-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+  @media(max-width:860px){ .offer-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:560px){ .offer-grid{ grid-template-columns:1fr; } }
+  .offer-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:2rem 1.7rem; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    position:relative; overflow:hidden;
+  }
+  .offer-card::before{
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s ease;
+    background:radial-gradient(circle at 30% 0%, rgba(124,63,255,.18), transparent 60%);
+  }
+  .offer-card:hover{ transform:translateY(-6px); border-color:var(--violet); box-shadow:0 20px 50px rgba(124,63,255,.15); }
+  .offer-card:hover::before{ opacity:1; }
+  .offer-card .idx{ font-family:'JetBrains Mono', monospace; color:var(--mint); font-size:.75rem; }
+  .offer-card h3{ font-size:1.15rem; margin-top:1rem; font-weight:600; position:relative; }
+  .offer-card p{ margin-top:.7rem; color:var(--muted); font-size:.9rem; line-height:1.65; position:relative; }
+
+  /* ---------- experience timeline ---------- */
+  .timeline{ position:relative; padding-left:2.6rem; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--violet), var(--mint));
+    box-shadow:0 0 12px rgba(124,63,255,.5);
+  }
+  .tl-item{ position:relative; padding-bottom:3.2rem; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-2.6rem; top:.35rem; width:14px; height:14px; border-radius:50%;
+    background:var(--void); border:2px solid var(--mint); box-shadow:0 0 14px rgba(0,245,196,.6);
+  }
+  .tl-top{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.6rem; }
+  .tl-role{ font-family:'Space Grotesk', sans-serif; font-size:1.25rem; font-weight:600; }
+  .tl-date{ font-family:'JetBrains Mono', monospace; font-size:.78rem; color:var(--mint); }
+  .tl-org{ color:var(--muted-2); font-size:.9rem; margin-top:.2rem; font-style:italic; }
+  .tl-list{ margin-top:1rem; display:flex; flex-direction:column; gap:.55rem; }
+  .tl-list li{ list-style:none; color:var(--muted); font-size:.93rem; line-height:1.6; padding-left:1.1rem; position:relative; }
+  .tl-list li::before{ content:'—'; position:absolute; left:0; color:var(--violet-2); }
+
+  /* ---------- instagram ---------- */
+  .ig-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+  @media(max-width:860px){ .ig-grid{ grid-template-columns:1fr; } }
+  .ig-card{
+    background:linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line); border-radius:18px; padding:2rem 1.6rem;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    display:flex; flex-direction:column; gap:1rem;
+  }
+  .ig-card:hover{ transform:translateY(-6px) scale(1.01); border-color:var(--pink); box-shadow:0 22px 50px rgba(255,62,165,.18); }
+  .ig-icon{
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:var(--grad); flex-shrink:0;
+  }
+  .ig-icon svg{ width:22px; height:22px; fill:#050409; }
+  .ig-handle{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.05rem; }
+  .ig-desc{ color:var(--muted); font-size:.88rem; line-height:1.6; }
+  .ig-link{
+    margin-top:auto; font-family:'JetBrains Mono', monospace; font-size:.72rem; letter-spacing:.06em;
+    color:var(--mint); display:inline-flex; align-items:center; gap:.4rem;
+  }
+  .ig-link .arrow{ transition:transform .3s ease; }
+  .ig-card:hover .ig-link .arrow{ transform:translateX(4px); }
+
+  /* ---------- tools ---------- */
+  .tool-tags{ display:flex; flex-wrap:wrap; gap:.7rem; }
+  .tool-tags span{
+    font-family:'JetBrains Mono', monospace; font-size:.78rem; padding:.55rem 1rem;
+    border:1px solid var(--line); border-radius:100px; color:var(--muted);
+    transition:all .25s ease;
+  }
+  .tool-tags span:hover{ border-color:var(--mint); color:var(--mint); background:rgba(0,245,196,.06); }
+
+  /* ---------- certifications ---------- */
+  .cert-list{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media(max-width:700px){ .cert-list{ grid-template-columns:1fr; } }
+  .cert{ background:var(--panel); padding:1.3rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; font-size:.92rem; color:var(--muted); }
+  .cert .dot{ width:8px; height:8px; border-radius:50%; background:var(--violet); margin-top:.4rem; flex-shrink:0; box-shadow:0 0 8px var(--violet); }
+
+  /* ---------- contact / footer ---------- */
+  footer{
+    padding:7rem 0 3rem;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer h2{ font-size:clamp(2rem,5vw,3.4rem); font-weight:700; }
+  footer .lede{ color:var(--muted); margin-top:1.2rem; max-width:44ch; margin-inline:auto; }
+  footer .btn-primary{ margin-top:2.4rem; padding:1.1rem 2.2rem; font-size:.85rem; }
+  .foot-meta{
+    margin-top:5rem; display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;
+    font-family:'JetBrains Mono', monospace; font-size:.76rem; color:var(--muted-2);
+  }
+  .foot-meta a:hover{ color:var(--mint); }
+  .foot-bottom{ margin-top:3rem; font-size:.72rem; color:var(--muted-2); }
+
+  ::-webkit-scrollbar{ width:9px; }
+  ::-webkit-scrollbar-track{ background:var(--void); }
+  ::-webkit-scrollbar-thumb{ background:var(--panel-2); border-radius:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<nav id="nav">
+  <div class="logo">MM<span>.</span></div>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#offer">What I Offer</a>
+    <a href="#experience">Experience</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
+</nav>
+
+<section class="hero">
+  <canvas id="network"></canvas>
+  <div class="container hero-inner">
+    <div class="eyebrow">Riyadh, Saudi Arabia — Open to opportunities</div>
+    <h1>Mariyam Mahboob —<br>I build <span class="grad">social momentum</span> for brands that want to be heard.</h1>
+    <p class="lede">Social Media Coordinator &amp; Digital Marketing Specialist with 2+ years turning content calendars, campaigns, and community management into measurable growth — plus a healthy obsession with what makes people stop scrolling.</p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn btn-primary">View my experience</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch →</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div> Scroll</div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">About</div>
+      <h2>Strategy in the calendar. Instinct in the caption.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a creative, detail-driven marketer who treats every content calendar like a campaign in the making. Over the past two years I've managed multi-platform social accounts, planned and activated campaigns end-to-end, and translated raw analytics into decisions that actually move engagement.</p>
+        <p>I care about the full cycle — briefing designers, scheduling with precision, keeping an eye on comments and mentions, and closing the loop with a report that tells the real story behind the numbers. I also lean on AI tools daily to move faster on research, planning, and reporting without losing the human voice that makes content worth following.</p>
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat"><div class="num" data-count="65">0</div><div class="label">% engagement lift driven, Suffah Academy</div></div>
+        <div class="stat"><div class="num" data-count="28">0</div><div class="label">% conversion lift, paid social campaigns</div></div>
+        <div class="stat"><div class="num" data-count="3">0</div><div class="label">Instagram accounts managed independently</div></div>
+        <div class="stat"><div class="num" data-count="2">0</div><div class="label">Years across agency, corporate &amp; freelance work</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap reveal">
+  <div class="marquee" id="marquee">
+    <span>Content Strategy</span><span>Campaign Planning</span><span>Community Management</span><span>Paid Social</span><span>Analytics &amp; Reporting</span><span>Content Calendars</span><span>AI-Powered Workflows</span><span>Brand Voice</span>
+    <span>Content Strategy</span><span>Campaign Planning</span><span>Community Management</span><span>Paid Social</span><span>Analytics &amp; Reporting</span><span>Content Calendars</span><span>AI-Powered Workflows</span><span>Brand Voice</span>
+  </div>
+</div>
+
+<section id="offer">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What I Offer</div>
+      <h2>Everything a channel needs to stay consistent, current, and growing.</h2>
+      <p>From the first brief to the final report — here's where I plug in.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card reveal">
+        <div class="idx">Planning</div>
+        <h3>Content Calendars &amp; Campaigns</h3>
+        <p>Monthly and campaign-based content plans, briefed and scheduled with designers, copywriters, and stakeholders — nothing goes live off-plan.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="idx">Activation</div>
+        <h3>Publishing &amp; Community Management</h3>
+        <p>Scheduling, publishing, and monitoring comments and mentions across every channel, keeping tone and timing on-brand.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="idx">Growth</div>
+        <h3>Paid Social &amp; Advertising</h3>
+        <p>Meta and LinkedIn campaign management, from targeting to optimization, with a track record of double-digit conversion lifts.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="idx">Insight</div>
+        <h3>Performance Reporting</h3>
+        <p>Weekly and monthly reports that go past the numbers — clear takeaways and next steps for what to post, boost, or retire.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="idx">Voice</div>
+        <h3>Blogs &amp; Marketing Emails</h3>
+        <p>Blog content, email scheduling, and promotional strategy that keeps a brand's voice consistent past the feed.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="idx">Speed</div>
+        <h3>AI-Powered Workflows</h3>
+        <p>ChatGPT, Claude, and Gemini folded into research, planning, and reporting — faster turnarounds without losing quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've put this to work.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-top">
+          <div class="tl-role">Social Media Executive</div>
+          <div class="tl-date">2025 — 2026</div>
+        </div>
+        <div class="tl-org">Suffah Academy, Minnesota, USA</div>
+        <ul class="tl-list">
+          <li>Coordinated and maintained content calendars for multiple client accounts across Instagram, LinkedIn, Facebook, and X.</li>
+          <li>Developed content strategies that increased engagement by 65%, working with designers and stakeholders on delivery.</li>
+          <li>Scheduled and published content via Hootsuite and Buffer, monitoring comments and mentions for community management.</li>
+          <li>Managed Meta and LinkedIn ad campaigns, improving conversion rates by 28%.</li>
+          <li>Produced monthly performance reports, translating analytics into clear next-step recommendations.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-top">
+          <div class="tl-role">Social Media Coordinator</div>
+          <div class="tl-date">2024 — 2025</div>
+        </div>
+        <div class="tl-org">Crystal Claims Management</div>
+        <ul class="tl-list">
+          <li>Wrote and published blog content to support brand awareness and SEO.</li>
+          <li>Scheduled and published social posts across company channels, keeping content aligned with brand guidelines.</li>
+          <li>Scheduled marketing emails as part of broader campaign activity.</li>
+          <li>Developed and executed promotional strategies to support marketing initiatives.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-top">
+          <div class="tl-role">Freelance Instagram Manager</div>
+          <div class="tl-date">2024 — 2026</div>
+        </div>
+        <div class="tl-org">Independent — @1swatstain, @saudimusiccommunity, @_beasthouse</div>
+        <ul class="tl-list">
+          <li>Managed content scheduling and community engagement across three independent Instagram profiles.</li>
+          <li>Owned each account's content rhythm end-to-end, from planning to publishing to audience growth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instagram">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Accounts I've Managed</div>
+      <h2>Independent Instagram work.</h2>
+      <p>Outside my agency and corporate roles, I run content for three accounts of my own — different audiences, same discipline.</p>
+    </div>
+    <div class="ig-grid">
+      <a class="ig-card reveal" href="https://instagram.com/1swatstain" target="_blank" rel="noopener">
+        <div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43C21.99 8.94 22 9.3 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47C15.06 21.99 14.7 22 12 22s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.44 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2zm0 3.5A6.5 6.5 0 1 0 12 18.5 6.5 6.5 0 0 0 12 5.5zm0 2A4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 0 1 12 7.5zm6.8-2.7a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg></div>
+        <div class="ig-handle">@1swatstain</div>
+        <div class="ig-desc">Content scheduling, community engagement, and consistent posting rhythm.</div>
+        <div class="ig-link">View profile <span class="arrow">→</span></div>
+      </a>
+      <a class="ig-card reveal" href="https://instagram.com/saudimusiccommunity" target="_blank" rel="noopener">
+        <div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43C21.99 8.94 22 9.3 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47C15.06 21.99 14.7 22 12 22s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.44 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2zm0 3.5A6.5 6.5 0 1 0 12 18.5 6.5 6.5 0 0 0 12 5.5zm0 2A4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 0 1 12 7.5zm6.8-2.7a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg></div>
+        <div class="ig-handle">@saudimusiccommunity</div>
+        <div class="ig-desc">Community-focused content for a niche music audience, built around cultural moments.</div>
+        <div class="ig-link">View profile <span class="arrow">→</span></div>
+      </a>
+      <a class="ig-card reveal" href="https://instagram.com/_beasthouse" target="_blank" rel="noopener">
+        <div class="ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43C21.99 8.94 22 9.3 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47C15.06 21.99 14.7 22 12 22s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 0 1 5.44 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2zm0 3.5A6.5 6.5 0 1 0 12 18.5 6.5 6.5 0 0 0 12 5.5zm0 2A4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 0 1 12 7.5zm6.8-2.7a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg></div>
+        <div class="ig-handle">@_beasthouse</div>
+        <div class="ig-desc">Brand-style content management with a focus on visual consistency and growth.</div>
+        <div class="ig-link">View profile <span class="arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Toolkit</div>
+      <h2>Platforms and tools I work in daily.</h2>
+    </div>
+    <div class="tool-tags reveal">
+      <span>Hootsuite</span><span>Sprout Social</span><span>Buffer</span><span>Meta Business Suite</span>
+      <span>Meta Ads Manager</span><span>LinkedIn Campaign Manager</span><span>Google Analytics</span>
+      <span>Canva</span><span>Adobe Express</span><span>Notion</span><span>Trello</span>
+      <span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Excel</span><span>PowerPoint</span>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Certifications</div>
+      <h2>Formal training behind the hands-on work.</h2>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert"><span class="dot"></span>Google Digital Marketing &amp; E-commerce Professional Certificate</div>
+      <div class="cert"><span class="dot"></span>Meta Social Media Marketing Professional Certificate</div>
+      <div class="cert"><span class="dot"></span>Google Analytics Certification</div>
+      <div class="cert"><span class="dot"></span>HubSpot Social Media Marketing Certification</div>
+      <div class="cert"><span class="dot"></span>HubSpot Content Marketing Certification</div>
+      <div class="cert"><span class="dot"></span>Bachelor's Degree, Computer Science (2020–2024)</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center;">Contact</div>
+    <h2 class="reveal">Let's grow your next channel.</h2>
+    <p class="lede reveal">Open to full-time roles, freelance projects, and everything in between. Based in Riyadh, working with teams anywhere.</p>
+    <a class="btn btn-primary reveal" href="mailto:mariyam.mahboob0@gmail.com">Email Mariyam →</a>
+    <div class="foot-meta reveal">
+      <a href="mailto:mariyam.mahboob0@gmail.com">mariyam.mahboob0@gmail.com</a>
+      <a href="tel:+966573852213">+966 573 852 213</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn — Mariyam Mahboob</a>
+      <span>Riyadh, Saudi Arabia</span>
+    </div>
+    <div class="foot-bottom">© 2026 Mariyam Mahboob. Built for the next scroll-stopping campaign.</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+  // Safety net: never leave content permanently invisible
+  setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 3500);
+
+  // Animated counters
+  const counters = document.querySelectorAll('[data-count]');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 40));
+        const tick = () => {
+          cur += step;
+          if (cur >= target){ el.textContent = target + (el.closest('.stat').textContent.includes('%') ? '' : ''); el.textContent = target; }
+          else { el.textContent = cur; requestAnimationFrame(() => setTimeout(tick, 16)); }
+        };
+        tick();
+        countIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(c => countIO.observe(c));
+
+  // Particle network canvas (hero signature element)
+  const canvas = document.getElementById('network');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = { x: null, y: null, active: false };
+
+  function resize(){
+    const hero = document.querySelector('.hero');
+    w = canvas.width = hero.offsetWidth;
+    h = canvas.height = hero.offsetHeight;
+  }
+
+  function initParticles(){
+    const count = Math.min(90, Math.floor((w * h) / 16000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.6
+    }));
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++){
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      if (mouse.active){
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 140){
+          p.x += dx / dist * 0.6;
+          p.y += dy / dist * 0.6;
+        }
+      }
+
+      for (let j = i + 1; j < particles.length; j++){
+        const q = particles[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 130){
+          ctx.strokeStyle = `rgba(124,63,255,${(1 - dist / 130) * 0.35})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,245,196,0.85)';
+      ctx.fill();
+    }
+    if (!prefersReduced) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+  window.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+  });
+  window.addEventListener('mouseleave', () => { mouse.active = false; });
+
+  resize();
+  initParticles();
+  draw();
+</script>
+
+</body>
+</html>
