@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdullah &amp; Sameena — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6eee4;
+  --panel:#fcf7f0;
+  --ink:#2d1c14;
+  --espresso:#26150e;
+  --espresso-mid:#3d2419;
+  --gold:#b88844;
+  --gold-light:#eccb8c;
+  --rose:#e6bfb0;
+  --champagne:#d5bfa8;
+  --on-dark:#f5e9da;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#efe4d6;--panel:#f8f0e6}
+}
+:root[data-theme="dark"]{--paper:#efe4d6;--panel:#f8f0e6}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+body.lock{overflow:hidden}
+.script{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;line-height:1.1}
+h2.script{font-size:3rem;margin:0 0 .6rem;color:var(--espresso)}
+section{padding:4.5rem 1.6rem;max-width:520px;margin:auto}
+
+.glass{
+  background:
+    repeating-linear-gradient(60deg,transparent 0 38px,rgba(184,136,68,.55) 38px 40px),
+    repeating-linear-gradient(-60deg,transparent 0 38px,rgba(184,136,68,.55) 38px 40px),
+    radial-gradient(circle at 20% 30%,#f1d3c4 0 22%,transparent 23%),
+    radial-gradient(circle at 80% 70%,#e6d3bd 0 22%,transparent 23%),
+    radial-gradient(circle at 70% 20%,#eccfc0 0 18%,transparent 19%),
+    linear-gradient(135deg,#f8ece2,#ebd9c8 48%,#e3ccb8);
+}
+
+/* =========================================================
+   TOP-LEFT MUTE / UNMUTE BUTTON
+   ========================================================= */
+#muteBtn{
+  position:fixed;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  left:16px;
+  z-index:80;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1.5px solid rgba(184,136,68,.75);
+  background:rgba(38,21,14,.8);
+  backdrop-filter:blur(6px);
+  color:#f5e6cf;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.28);
+  transition:background .25s ease,transform .2s ease;
+}
+#muteBtn:hover{background:rgba(61,36,25,.95);transform:scale(1.06)}
+
+/* =========================================================
+   ORIGINAL INTRO SEAL (Restored)
+   ========================================================= */
+#seal{position:fixed;inset:0;z-index:50;display:flex}
+#seal .h{flex:1;transition:transform 1.3s cubic-bezier(.7,0,.2,1);position:relative}
+#seal .h:first-child{border-right:3px solid var(--gold)}
+#seal.open .h:first-child{transform:translateX(-101%)}
+#seal.open .h:last-child{transform:translateX(101%)}
+#seal.open .msg,#seal.open #btn,#seal.open .tap{opacity:0;pointer-events:none}
+#btn{
+  position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:150px;height:150px;
+  border-radius:50% 50% 46% 46%;
+  border:5px solid var(--gold);
+  background:radial-gradient(circle,#fbf0ea,#e6bfb0 70%);
+  font-size:2.2rem;color:var(--gold);
+  cursor:pointer;z-index:2;
+  transition:opacity .4s,transform .3s;
+  box-shadow:0 0 0 8px rgba(213,191,168,.72),0 8px 30px rgba(38,21,14,.25);
+}
+#btn:hover{transform:scale(1.05)}
+#btn:focus-visible,#muteBtn:focus-visible,.cta:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.msg{
+  position:absolute;z-index:2;left:0;right:0;top:14%;margin:auto;
+  width:min(90%,380px);
+  font-family:"Aref Ruqaa","Amiri","Noto Naskh Arabic",serif;
+  font-weight:700;font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.9;
+  color:var(--espresso);
+  text-shadow:0 0 6px #fcf7f0,0 0 14px #fcf7f0,0 0 24px #fcf7f0;
+  transition:opacity .4s;
+}
+.tap{
+  position:absolute;z-index:2;left:0;right:0;bottom:12%;
+  color:var(--espresso);font-size:.95rem;letter-spacing:.15em;
+  text-shadow:0 0 8px #fcf7f0;
+  transition:opacity .4s;
+}
+
+/* =========================================================
+   LANDING PAGE (Bismillah + Blessings of Late Mr & Mrs Salahuddin)
+   ========================================================= */
+.blessings{
+  min-height:100svh;padding:2rem 1.4rem;max-width:none;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:radial-gradient(circle at 50% 40%,#fdf8f1 0%,#f2e6d8 65%,#e7d6c3 100%);
+  position:relative;
+}
+.blessings .inner{
+  background:rgba(252,247,240,.94);
+  width:min(88%,430px);
+  padding:3.4rem 1.6rem 2.8rem;
+  border:3px solid var(--gold);
+  outline:10px solid rgba(230,191,176,.45);
+  outline-offset:-1px;
+  box-shadow:0 16px 40px rgba(38,21,14,.1);
+}
+.bismillah-land{
+  font-family:"Aref Ruqaa","Amiri","Noto Naskh Arabic",serif;
+  font-weight:700;
+  font-size:clamp(1.85rem,7.4vw,2.45rem);
+  line-height:1.95;
+  color:var(--espresso);
+}
+.bless-sub{
+  font-style:italic;
+  font-size:1.15rem;
+  color:var(--gold);
+  letter-spacing:.05em;
+  margin-top:.8rem;
+}
+.bless-names{
+  font-size:clamp(1.45rem,5.2vw,1.85rem);
+  font-weight:600;
+  line-height:1.35;
+  color:var(--espresso);
+  margin-top:.3rem;
+}
+
+/* =========================================================
+   HERO & REMAINING INVITATION SECTIONS
+   ========================================================= */
+.hero{min-height:100svh;padding:0;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--ink);position:relative}
+.hero .inner{
+  background:rgba(252,247,240,.92);
+  width:min(88%,430px);padding:3rem 1.4rem;
+  border:3px solid var(--gold);
+  outline:10px solid rgba(230,191,176,.46);
+  outline-offset:-1px;
+  box-shadow:0 16px 40px rgba(38,21,14,.14);
+}
+.hero .names{font-size:3.3rem;color:var(--espresso)}
+.hero small{display:block;letter-spacing:.14em;font-size:.95rem;margin:1.1rem 0;color:var(--espresso-mid)}
+.disc{display:inline-block;margin-top:1.6rem;letter-spacing:.25em;font-size:.8rem;color:var(--ink);text-decoration:none}
+
+/* Countdown */
+.cd{display:flex;justify-content:center;gap:1.2rem;margin-top:1.2rem}
+.cd b{display:block;font:500 2.2rem/1 "Cormorant Garamond",serif;color:var(--gold)}
+.cd span{font-size:.8rem;letter-spacing:.12em}
+.lbl{font-size:2rem;margin-top:1.3rem;color:var(--gold)}
+.orn{display:flex;align-items:center;justify-content:center;gap:.8rem;color:var(--gold);margin:1rem 0}
+.orn:before,.orn:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* Deep Espresso Block */
+.olive{
+  background:radial-gradient(circle at 50% 18%,#382016 0%,#21110a 100%);
+  color:var(--on-dark);max-width:none;
+  border-top:2px solid rgba(184,136,68,.45);
+  border-bottom:2px solid rgba(184,136,68,.45);
+}
+.olive>div{max-width:480px;margin:auto}
+.olive .script{color:var(--gold-light)}
+.scratch{
+  position:relative;width:min(78vw,300px);aspect-ratio:3/4;
+  margin:2.2rem auto 0;border-radius:50%;
+  border:8px solid var(--gold);outline:7px solid var(--rose);outline-offset:0;
+  overflow:hidden;background:var(--panel);color:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 14px 36px rgba(0,0,0,.45);
+}
+.scratch .script{font-size:2.3rem;color:var(--espresso)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+
+/* Event Card */
+.card{margin:2rem auto 0;padding:26px;max-width:340px;box-shadow:0 12px 28px rgba(38,21,14,.1)}
+.card>div{background:var(--panel);padding:2.4rem 1rem;border:2px solid var(--gold)}
+.btns{display:flex;gap:.7rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap}
+.cta{
+  font:500 .8rem "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--espresso);color:var(--on-dark);
+  padding:.8rem 1.35rem;border:1px solid rgba(184,136,68,.55);
+  border-radius:99px;text-decoration:none;cursor:pointer;
+  transition:background .25s ease,transform .2s ease;
+}
+.cta:hover{background:var(--espresso-mid);transform:translateY(-1px)}
+
+/* Program / Extras preserved */
+.tl{position:relative;margin:2rem 0 0;padding:0;list-style:none}
+.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--rose))}
+.tl li{position:relative;width:50%;padding:.2rem 1.6rem 1.7rem 0;text-align:right;font-style:italic;font-size:1.3rem;line-height:1.25}
+.tl li:nth-child(even){margin-left:50%;padding:.2rem 0 1.7rem 1.6rem;text-align:left}
+.tl li:before{content:"";position:absolute;top:.55rem;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--rose)}
+.tl li:nth-child(even):before{right:auto;left:-6px}
+.tl em{display:block;font-style:normal;font-size:1rem}
+.gift{background:#efe4d6;max-width:none}
+.gift>div{max-width:430px;margin:auto}
+
+form,.f{text-align:left;margin-top:1.8rem}
+label{display:block;margin:1.3rem 0 .4rem}
+input[type=text],textarea{width:100%;padding:.8rem;font:inherit;background:#f6eee4;color:var(--ink);border:1px solid var(--champagne);border-radius:4px}
+textarea{min-height:110px}
+.rad{display:flex;align-items:center;gap:.6rem;margin:.5rem 0;cursor:pointer}
+.rad input{accent-color:var(--gold);width:1.1rem;height:1.1rem}
+.cta.wide{width:100%;margin-top:1.6rem;background:var(--gold);color:#fff}
+#thanks{display:none;margin-top:2rem;font-size:1.3rem}
+
+@media (prefers-reduced-motion:reduce){#seal .h{transition-duration:.01s}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lock">
+
+<!-- =========================================================
+     WEDDING NASHEED AUDIO (Vocals-Only / Music-Free)
+     ========================================================= -->
+<audio id="bgAudio" loop preload="auto" playsinline>
+  <source src="https://archive.org/download/muq01/20.%20Tahani%20al%20hob%28Wedding%20Nasheed%29.mp3" type="audio/mpeg">
+  <source src="https://archive.org/download/muq01/20.%20Tahani%20al%20hob%28Wedding%20Nasheed%29.ogg" type="audio/ogg">
+  <source src="https://archive.org/download/muq01/02.%20Bride%20of%20Light.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Top-Left Mute / Unmute Button -->
+<button id="muteBtn" type="button" aria-label="Mute nasheed audio" aria-pressed="false" title="Mute / Unmute">
+  <!-- Unmuted icon -->
+  <svg id="icoVol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+    <path d="M19 5a9.5 9.5 0 0 1 0 14"/>
+  </svg>
+  <!-- Muted icon -->
+  <svg id="icoMute" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+    <line x1="23" y1="9" x2="17" y2="15"/>
+    <line x1="17" y1="9" x2="23" y2="15"/>
+  </svg>
+</button>
+
+<!-- =========================================================
+     ORIGINAL OPENING SEAL PAGE (Restored)
+     ========================================================= -->
+<div id="seal" aria-live="polite">
+  <div class="h glass"></div><div class="h glass"></div>
+  <p class="msg" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <button id="btn" class="script" aria-label="Open the invitation">A&amp;S</button>
+  <p class="tap">TAP THE SEAL TO OPEN</p>
+</div>
+
+<!-- =========================================================
+     LANDING PAGE (Bismillah + Late Mr & Mrs Salahuddin)
+     ========================================================= -->
+<section class="blessings" id="blessings">
+  <div class="inner">
+    <p class="bismillah-land" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <div class="orn">✦</div>
+    <p class="bless-sub">By the Blessings of</p>
+    <p class="bless-names">Late Mr &amp; Mrs Salahuddin Ahmed</p>
+    <a class="disc" href="#invite">SCROLL DOWN<br>⌄</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     INVITATION CONTINUES BELOW
+     ========================================================= -->
+<header class="hero glass" id="invite">
+  <div class="inner">
+    <p style="font-size:1.15rem;line-height:1.5">Mr and Mrs Mohammed Mahboobuddin Ahmed<br>invite you to</p>
+    <p class="script" style="font-size:1.6rem;color:var(--gold);margin-top:1rem">The wedding of</p>
+    <h1 class="script names" id="names">Abdullah &amp; Sameena</h1>
+    <small>HYDERABAD, INDIA</small>
+    <a class="disc" href="#count">DISCOVER<br>⌄</a>
+  </div>
+</header>
+
+<section id="count">
+  <svg width="70" height="100" viewBox="0 0 70 100" fill="none" stroke="#b88844" stroke-width="2.5" aria-hidden="true">
+    <path d="M12 6h46M12 94h46M17 6c0 28 18 32 18 44S17 66 17 94M53 6c0 28-18 32-18 44s18 16 18 44z"/>
+    <path d="M24 14h22c-3 12-9 16-11 20-2-4-8-8-11-20z" fill="#e6bfb0"/>
+    <path d="M20 90c4-14 10-18 15-18s11 4 15 18z" fill="#e6bfb0"/>
+  </svg>
+  <div class="orn">✦</div>
+  <h2 class="script">Countdown</h2>
+  <p class="lbl script">Nikkah</p>
+  <div class="cd" role="timer"><div><b id="nd">0</b><span>DAYS</span></div><div><b id="nh">0</b><span>HOURS</span></div><div><b id="nm">0</b><span>MIN</span></div><div><b id="ns">0</b><span>SEC</span></div></div>
+  <p class="lbl script">Valima</p>
+  <div class="cd" role="timer"><div><b id="vd">0</b><span>DAYS</span></div><div><b id="vh">0</b><span>HOURS</span></div><div><b id="vm">0</b><span>MIN</span></div><div><b id="vs">0</b><span>SEC</span></div></div>
+</section>
+
+<section class="olive"><div>
+  <h2 class="script" style="font-size:2.7rem;margin-top:1rem">We're so happy to celebrate this day with you.</h2>
+  <p style="margin-top:2rem;opacity:.88">Having you with us means the world.<br>We can't wait to welcome you.</p>
+  <div class="scratch">
+    <div><p style="letter-spacing:.2em;font-size:.85rem">SAVE THE DATE</p><p class="script">7 &amp; 9<br>January 2027</p><p>Nikkah &amp; Valima</p></div>
+    <canvas id="sc" aria-label="Scratch to reveal the date"></canvas>
+  </div>
+</div></section>
+
+<section>
+  <h2 class="script">Welcome</h2>
+  <p>Together with their families</p>
+  <p class="script" style="font-size:2.6rem;margin:.4rem 0;color:var(--espresso)">Abdullah &amp; Sameena</p>
+  <p>request the honor of your presence as they begin their life together.</p>
+  <p style="margin-top:1.4rem">We hope you will join us to celebrate with love, blessings and joy — it wouldn't be the same without you.</p>
+</section>
+
+<section>
+  <h2 class="script">Nikkah</h2>
+  <div class="glass card"><div>
+    <p style="font-style:italic">Thursday, 7th of January, 2027</p>
+    <p style="font-weight:500">After Asr prayer, 3:30pm</p>
+
+    <div class="orn" style="margin:.8rem 0">❦</div>
+    <p style="font-weight:500">Masjid-e-Bilqis</p>
+    <p style="font-size:.95rem">Tolichowki, Hyderabad</p>
+  </div></div>
+  <div class="btns">
+    <a class="cta" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Masjid-e-Bilqis+Tolichowki+Hyderabad">Open in Maps</a>
+    <a class="cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nikkah+-+Abdullah+%26+Sameena&amp;dates=20270107/20270108&amp;location=Masjid-e-Bilqis,+Tolichowki,+Hyderabad">Add to calendar</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="script">Valima</h2>
+  <div class="glass card"><div>
+    <p style="font-style:italic">Saturday, 9th of January, 2027</p>
+    <p style="font-weight:500">8:00pm</p>
+    <div class="orn" style="margin:.8rem 0">❦</div>
+    <p style="font-weight:500">Rhodium 7 Convention</p>
+    <p style="font-size:.95rem">Pillar Number 245, Attapur, Rajendra Nagar Rd,<br>Suleman Nagar, Chintalmet,<br>Hyderabad, Telangana 500048, India</p>
+  </div></div>
+  <div class="btns">
+    <a class="cta" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rhodium+7+Convention+Attapur+Rajendra+Nagar+Rd+Hyderabad+500048">Open in Maps</a>
+    <a class="cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Valima+-+Abdullah+%26+Sameena&amp;dates=20270109/20270110&amp;location=Rhodium+7+Convention,+Attapur,+Hyderabad">Add to calendar</a>
+  </div>
+</section>
+
+<footer class="glass" style="padding:3.5rem 1rem"><p class="script" style="font-size:2.4rem;color:var(--espresso)">A&amp;S</p></footer>
+
+<script>
+var EVENTS=[["n","2027-01-07T00:00:00+05:30"],["v","2027-01-09T00:00:00+05:30"]];
+
+// =========================================================
+// NASHEED AUDIO & TOP-LEFT MUTE BUTTON
+// =========================================================
+var audio=document.getElementById("bgAudio");
+var muteBtn=document.getElementById("muteBtn");
+var icoVol=document.getElementById("icoVol");
+var icoMute=document.getElementById("icoMute");
+var isMuted=false;
+
+function updateMuteUI(){
+  icoVol.style.display=isMuted?"none":"block";
+  icoMute.style.display=isMuted?"block":"none";
+  muteBtn.setAttribute("aria-pressed",isMuted?"true":"false");
+  muteBtn.setAttribute("aria-label",isMuted?"Unmute nasheed audio":"Mute nasheed audio");
+}
+
+function startNasheed(){
+  if(!audio || isMuted)return;
+  audio.muted=false;
+  audio.volume=0;
+  var p=audio.play();
+  if(p && typeof p.then==="function"){
+    p.then(function(){
+      var v=0;
+      var fade=setInterval(function(){
+        if(isMuted){clearInterval(fade);return;}
+        v=Math.min(0.65,v+0.04);
+        audio.volume=v;
+        if(v>=0.65)clearInterval(fade);
+      },90);
+    }).catch(function(){});
+  }else{
+    audio.volume=0.65;
+  }
+}
+
+muteBtn.onclick=function(){
+  isMuted=!isMuted;
+  audio.muted=isMuted;
+  if(!isMuted && audio.paused){
+    audio.volume=0.65;
+    audio.play().catch(function(){});
+  }
+  updateMuteUI();
+};
+
+// =========================================================
+// ORIGINAL OPENING SEAL
+// =========================================================
+var seal=document.getElementById("seal");
+document.getElementById("btn").onclick=function(){
+  seal.classList.add("open");
+  startNasheed();
+  setTimeout(function(){
+    seal.style.display="none";
+    document.body.classList.remove("lock");
+  },1350);
+};
+
+// =========================================================
+// COUNTDOWNS
+// =========================================================
+function tick(){
+  EVENTS.forEach(function(e){
+    var t=Math.max(0,new Date(e[1])-new Date()),
+        v=[t/864e5,t%864e5/36e5,t%36e5/6e4,t%6e4/1e3];
+    ["d","h","m","s"].forEach(function(k,i){
+      document.getElementById(e[0]+k).textContent=Math.floor(v[i]);
+    });
+  });
+}
+tick();setInterval(tick,1000);
+
+// =========================================================
+// SCRATCH TO REVEAL
+// =========================================================
+(function(){
+  var c=document.getElementById("sc"),x=c.getContext("2d"),down=false;
+  function size(){
+    var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);
+    var g=x.createLinearGradient(0,0,r.width,r.height);
+    g.addColorStop(0,"#e8c4b3");
+    g.addColorStop(.5,"#e3c088");
+    g.addColorStop(1,"#c89e64");
+    x.globalCompositeOperation="source-over";
+    x.fillStyle=g;x.fillRect(0,0,r.width,r.height);
+    x.fillStyle="#5b3822";
+    x.font="italic 26px 'Pinyon Script',cursive";
+    x.textAlign="center";
+    x.fillText("Scratch to",r.width/2,r.height/2-6);
+    x.fillText("reveal",r.width/2,r.height/2+28);
+  }
+  function pt(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  function sc(e){
+    if(!down)return;var p=pt(e);
+    x.globalCompositeOperation="destination-out";
+    x.beginPath();x.arc(p[0],p[1],24,0,7);x.fill();
+  }
+  c.addEventListener("pointerdown",function(e){down=true;c.setPointerCapture(e.pointerId);sc(e)});
+  c.addEventListener("pointermove",sc);
+  c.addEventListener("pointerup",function(){down=false});
+  size();window.addEventListener("load",size);
+})();
+</script>
+</body>
+</html>
